@@ -423,7 +423,7 @@ int get_destination_by_path(sd_bus *bus, const uint8_t eid, char *service_name)
 
 		/* check if it is a CTP control destination */
 		if (strstr(name, MCTP_CTRL_DEST)) {
-			strncpy(service_name, name, strlen(name));
+			strcpy(service_name, name);
 			return 0;
 		}
 

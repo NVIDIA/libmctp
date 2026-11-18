@@ -1114,6 +1114,7 @@ mctp_ctrl_sdbus_create_context(sd_bus *bus, const mctp_cmdline_args_t *cmdline)
 	return context;
 
 finish:
+	free(context->fds);
 	free(context);
 
 	return NULL;
