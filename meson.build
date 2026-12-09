@@ -10,6 +10,18 @@ comp = meson.get_compiler('c')
 
 add_project_arguments('-Werror', language: ['c', 'cpp'])
 add_project_arguments('-Wall', language: ['c', 'cpp'])
+
+# clang flags code that builds clean with gcc: the GNU ', ##__VA_ARGS__'
+# extension is used by the log macros, and a few declarations lack a
+# prototype; keep the rest strict
+if comp.get_id() == 'clang'
+    add_project_arguments(
+        '-Wno-gnu-zero-variadic-macro-arguments',
+        '-Wno-error=strict-prototypes',
+        '-Wno-error=ignored-attributes',
+        language: ['c', 'cpp'],
+    )
+endif
 add_project_arguments('-DMCTP_LOG_STDERR', language: ['c', 'cpp'])
 add_project_arguments('-DMCTP_HAVE_FILEIO', language: ['c', 'cpp'])
 add_project_arguments('-DMCTP_HAVE_STDIO', language: ['c', 'cpp'])
