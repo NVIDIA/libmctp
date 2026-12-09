@@ -19,6 +19,7 @@ if comp.get_id() == 'clang'
         '-Wno-gnu-zero-variadic-macro-arguments',
         '-Wno-error=strict-prototypes',
         '-Wno-error=ignored-attributes',
+        '-Wno-error=missing-field-initializers',
         language: ['c', 'cpp'],
     )
 endif
