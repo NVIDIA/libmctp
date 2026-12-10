@@ -391,6 +391,9 @@ static void *smbus_tx_thread(void *arg __attribute__((unused)))
 	pthread_mutex_lock(&thread_mutex);
 	while (!TAILQ_EMPTY(&head)) {
 		entry = TAILQ_FIRST(&head);
+		/* TAILQ_REMOVE below unlinks entry before it is freed; the
+		 * analyzer does not model that and sees a stale head. */
+		/* NOLINTNEXTLINE(clang-analyzer-unix.Malloc) */
 		info = (struct smbus_tx_thread_info *)entry->data;
 		free(info->buf);
 		free(info);

@@ -1619,6 +1619,8 @@ static int run_daemon(struct ctx *ctx)
 
 	if ((rc = sigprocmask(SIG_BLOCK, &mask, NULL)) == -1) {
 		mctp_prerr("sigprocmask");
+		free(ctx->pollfds);
+		ctx->pollfds = NULL;
 		return rc;
 	}
 
@@ -1635,6 +1637,8 @@ static int run_daemon(struct ctx *ctx)
 
 	if (timerfd_settime(ctx->pollfds[FD_TIMER].fd, 0, &timer, NULL) == -1) {
 		mctp_prerr("Failed to set time on watchdog timer FD!");
+		free(ctx->pollfds);
+		ctx->pollfds = NULL;
 		return -1;
 	}
 
